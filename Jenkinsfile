@@ -1,6 +1,6 @@
 pipeline {
   environment {
-    devRegistry = 'ghcr.io/datakaveri/controlplane-dev'
+    devRegistry = 'ghcr.io/datakaveri/controlplane'
     registryUri = 'https://ghcr.io'
     registryCredential = 'datakaveri-ghcr'
     GIT_HASH = GIT_COMMIT.take(7)
@@ -124,7 +124,7 @@ pipeline {
                 tagSuffix += '-M'
               }
               docker.withRegistry(registryUri, registryCredential) {
-                devImage.push("v2.3.RC1-${env.GIT_HASH}${tagSuffix}")
+                devImage.push("${env.BRANCH_NAME.replace('/', '-')}-${env.GIT_HASH}${tagSuffix}")
               }
             }
           }
